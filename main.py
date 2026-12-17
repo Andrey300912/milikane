@@ -56,11 +56,9 @@ def get_keyboard():
 # ===== ГЛАВНОЕ: ловим новый пост в канале =====
 @dp.channel_post()
 async def on_new_post(post: types.ChannelPost):
-    # Реагируем только на посты нужного канала
     if post.chat.id != CHANNEL_ID:
         return
 
-    # Троттлинг (если COOLDOWN > 0)
     now = time.time()
     if COOLDOWN and (now - _last["ts"]) < COOLDOWN:
         logging.info(f"Пропущен пост {post.message_id} (cooldown)")
@@ -69,23 +67,29 @@ async def on_new_post(post: types.ChannelPost):
 
     keyboard = get_keyboard()
     image_path = "friend_ad.png"
+
+    # КЛЮЧЕВАЯ СТРОКА: thread_id = id поста в канале -> сообщение станет комментарием под ним
+    thread = post.message_id
+
     try:
         if os.path.exists(image_path):
             await bot.send_photo(
                 chat_id=CHAT_ID,
                 photo=FSInputFile(image_path),
                 caption=CAPTION if CAPTION else None,
-                reply_markup=keyboard
+                reply_markup=keyboard,
+                message_thread_id=thread          # <-- вот это крепит под пост
             )
         else:
             await bot.send_message(
                 chat_id=CHAT_ID,
                 text=CAPTION if CAPTION else "🔥",
-                reply_markup=keyboard
+                reply_markup=keyboard,
+                message_thread_id=thread          # <-- и тут
             )
-        logging.info(f"✅ Блок отправлен в чат после поста {post.message_id}")
+        logging.info(f"✅ Комментарий под постом {post.message_id} отправлен")
     except Exception as e:
-        logging.error(f"❌ Ошибка авто-отправки: {e}")
+        logging.error(f"❌ Ошибка авто-комментария: {e}")
 
 
 # ===== РУЧНЫЕ КОМАНДЫ (для проверки) =====
