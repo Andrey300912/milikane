@@ -9,7 +9,7 @@ from aiogram.webhook.aiohttp_server import SimpleRequestHandler, setup_applicati
 from aiohttp import web
 
 # ===== НАСТРОЙКИ =====
-BOT_TOKEN = "8923453499:AAGT48QS-Zpwn9MQxM903nQ3pyucwVxOT7E"
+BOT_TOKEN = "9269903440:AAEkzBCTPJox9N7-Da8tCrpnYL8gFO5bwiw"
 ADMIN_ID = 1849284864
 WEBHOOK_URL = "https://milikane.onrender.com/webhook"   # /webhook на конце обязательно
 
