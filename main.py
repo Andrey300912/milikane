@@ -153,6 +153,16 @@ async def cmd_send(message: types.Message):
     except Exception as e:
         await message.answer(f"❌ {e}")
 
+@dp.channel_post()
+async def debug_any_post(post: types.ChannelPost):
+    logging.info(f"🔍 ПОЙМАЛ POST: chat.id={post.chat.id} msg_id={post.message_id}")
+    try:
+        await bot.send_message(
+            ADMIN_ID,
+            f"🔍 Поймал пост из канала.\nchat.id = {post.chat.id}\nВпиши его в CHANNEL_ID, если не совпадает с текущим."
+        )
+    except Exception as e:
+        logging.error(f"debug notify err: {e}")
 
 # ===== ЗАПУСК =====
 async def main():
