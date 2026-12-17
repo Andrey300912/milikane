@@ -10,7 +10,7 @@ from aiohttp import web
 # ===== НАСТРОЙКИ =====
 BOT_TOKEN = "9269903440:AAEkzBCTPJox9N7-Da8tCrpnYL8gFO5bwiw"
 ADMIN_ID = 1849284864
-WEBHOOK_URL = "https://endric-shop-bot-1.onrender.com/webhook"
+WEBHOOK_URL = "https://milikane.onrender.com/"
 
 # Канал друга (куда отправлять) — вставь ID или @username
 FRIEND_CHANNEL_ID = "@millicane"
