@@ -13,7 +13,7 @@ ADMIN_ID = 1849284864
 WEBHOOK_URL = "https://milikane.onrender.com/webhook"   # <-- обязательно /webhook на конце
 
 # Куда пишем (чат обсуждения "милликейн Chat Helper"). Вставь ЧИСЛОВОЙ ID, см. инструкцию ниже.
-FRIEND_CHANNEL_ID = -1004398058067
+FRIEND_CHANNEL_ID = -1004367100118
 
 # Текст НАД картинкой. "" = без текста (как ты и хотел, без "заходи к нам").
 CAPTION = ""
